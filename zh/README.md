@@ -18,7 +18,7 @@
 
 ## 在本地运行
 
-整个应用只有一个文件 `index_zh.html`。下载后用浏览器打开即可使用，无需安装任何程序。下载地址：https://github.com/vortau9/calm-compass/releases/
+整个项目只有一个文件 `index_zh.html`。下载后用浏览器打开即可使用，无需安装任何程序。下载地址：https://github.com/vortau9/calm-compass/releases/
 
 ## 分数的计算方式
 
