@@ -134,7 +134,7 @@ $("g").innerHTML=h;$("g").style.color="var(--tx)";
 /* today */
 function loadDay(){$("dt").value=D;$("dt").max=TD;var e=S.ent[D];R={};S.src.forEach(function(s){R[s.id]=e&&e.r[s.id]!=null?e.r[s.id]:5});$("st").textContent=e?"已保存":"尚未保存";$("rm").hidden=!e;A=e&&e.a?JSON.parse(JSON.stringify(e.a)):[];rA();buildC();upd();rBk()}
 function buildC(){var b=$("comps");b.innerHTML="";S.src.forEach(function(s){var e=document.createElement("div");e.className="comp";
-e.innerHTML='<div class="ch"><span class="dot" style="background:'+s.c+'"></span>'+esc(s.name)+'</div>'+(s.d?'<div class="desc">'+esc(s.d)+'</div>':'')+'<div class="lab">感觉如何</div><input type="range" min="0" max="10" value="'+R[s.id]+'" aria-label="'+esc(s.name)+' 感觉如何"><div class="ends"><span>需要关照</span><span>安稳</span></div><div class="lab">对我的影响</div><input type="range" min="1" max="5" value="'+s.w+'" aria-label="'+esc(s.name)+' 对我的影响"><div class="ends"><span>不大</span><span>很大</span></div>';
+e.innerHTML='<div class="ch"><span class="dot" style="background:'+s.c+'"></span>'+esc(s.name)+'</div>'+(s.d?'<div class="desc">'+esc(s.d)+'</div>':'')+'<div class="lab">感觉如何</div><input type="range" min="0" max="10" value="'+R[s.id]+'" aria-label="'+esc(s.name)+' 感觉如何"><div class="ends"><span>需要关照</span><span>安稳</span></div><div class="lab">对我的重要性</div><input type="range" min="1" max="5" value="'+s.w+'" aria-label="'+esc(s.name)+' 对我的重要性"><div class="ends"><span>不大</span><span>很大</span></div>';
 var i=e.querySelectorAll("input");i[0].oninput=function(){R[s.id]=+this.value;upd()};i[1].oninput=function(){s.w=+this.value;sv();upd()};b.appendChild(e)})}
 function upd(){var w=curW(),c=calc(R,w),z=zone(c.idx);$("sc").textContent=c.idx;var l=$("lb");l.textContent=z[0];l.style.color=z[2];
 $("nd").style.transform="rotate("+(c.idx*1.8-90)+"deg)";
@@ -142,7 +142,7 @@ var bar="",leg="",o=S.src.slice().sort(function(a,b){return c.L[b.id]-c.L[a.id]}
 S.src.forEach(function(s){var p=c.sl?c.L[s.id]/c.sl*100:0;bar+='<div style="width:'+p+'%;background:'+s.c+'"></div>'});
 o.forEach(function(s){leg+='<div><span class="dot" style="background:'+s.c+'"></span>'+esc(s.name)+'<span class="p">'+(c.sl?Math.round(c.L[s.id]/c.sl*100):0)+'%</span></div>'});
 $("bar").innerHTML=bar;$("leg").innerHTML=leg;
-$("rd").textContent="按各板块对你的影响程度加权计算。";guide(c,o)}
+$("rd").textContent="按各板块对你的重要程度加权计算。";guide(c,o)}
 $("dt").onchange=function(){if(this.value&&this.value<=TD){D=this.value;loadDay()}};
 $("sv").onclick=function(){var w=curW(),c=calc(R,w),nn={},dz={};S.src.forEach(function(s){nn[s.id]=s.name;dz[s.id]=s.d||""});S.ent[D]={r:JSON.parse(JSON.stringify(R)),w:w,idx:c.idx,a:A.slice(),n:nn,dd:dz};var ok=sv();$("rm").hidden=false;try{navigator.storage.persist()}catch(e){}
 var t=[];if(!ok)t.push("这个浏览器无法保存，请立即下载备份");
@@ -196,15 +196,15 @@ function nmAt(e,id,nz){return(e.n&&e.n[id])||nz[id]}
 function body(){return["导出日期："+TD,
 "这是什么：这份文件由“情绪晴雨表”（Calm Compass）工具导出，记录了你自己每天对生活各个板块的感受，以及当天有哪些小事帮到了你。所有内容都来自你自己的记录。",
 "板块的含义：每个板块是你自己定义的一个生活方面，名称和含义见“板块说明”。",
-"分数的含义：每个板块的“感受”为 0 到 10，0 表示最需要关照，10 表示非常安稳。“影响”为 1 到 5，表示这个板块平时对你的影响有多大。总分为 0 到 100，数值越高，表示越平静安心。",
+"分数的含义：每个板块的“感受”为 0 到 10，0 表示最需要关照，10 表示非常安稳。“重要性”为 1 到 5，表示这个板块对你来说有多重要。总分为 0 到 100，数值越高，表示越平静安心。",
 "总分分区：0–20 需要关照，21–40 有些不安，41–60 一般，61–80 稳定，81–100 平静。",
-"总分计算公式：总分 = 各板块（感受 × 影响）之和 ÷ 各板块（10 × 影响）之和 × 100。",
+"总分计算公式：总分 = 各板块（感受 × 重要性）之和 ÷ 各板块（10 × 重要性）之和 × 100。",
 "提醒：这是自我觉察的记录，不能用于诊断或治疗，也不能代替下载备份。需要完整恢复数据时，请使用备份文件。"]}
 function csv(){var i=info(),ids=i.ids,nz=i.nz,rows=[],c1=function(t){rows.push(cv(t))};
 c1("情绪晴雨表（Calm Compass）数据导出");body().forEach(c1);
 c1("板块说明（表头为导出时的名称；已删除的板块显示最后一次记录时的名称）：");ids.forEach(function(id){c1("　"+nz[id]+"："+(i.dz[id]||"（无说明）"))});
 rows.push("");
-var hd=["日期"];ids.forEach(function(id){hd.push(nz[id]+"：感受（0–10）",nz[id]+"：影响（1–5）")});hd.push("总分（0–100）","有帮助的小事");
+var hd=["日期"];ids.forEach(function(id){hd.push(nz[id]+"：感受（0–10）",nz[id]+"：重要性（1–5）")});hd.push("总分（0–100）","有帮助的小事");
 rows.push(hd.map(cv).join(","));
 i.ds.forEach(function(d){var e=S.ent[d],row=[d];ids.forEach(function(id){row.push(e.w[id]==null?"":(e.r[id]==null?5:e.r[id]),e.w[id]==null?"":e.w[id])});
 row.push(e.idx,(e.a||[]).map(function(a){return a.t+(a.h?"："+a.h:"")}).join(" | "));rows.push(row.map(cv).join(","))});
@@ -215,7 +215,7 @@ var ly="",lm="";i.ds.forEach(function(d){var e=S.ent[d],y=d.slice(0,4),m=d.slice
 if(y!=ly){o.push("## "+y+" 年","");ly=y;lm=""}
 if(m!=lm){o.push("### "+(+m)+" 月","");lm=m}
 o.push("#### "+(+m)+" 月 "+(+d.slice(8))+" 日 星期"+"日一二三四五六".charAt(new Date(d+"T00:00:00").getDay())+" · 总分 "+e.idx+"（"+zone(e.idx)[0]+"）","");
-ids.forEach(function(id){if(e.w[id]!=null)o.push("- "+nmAt(e,id,nz)+"：感受 "+(e.r[id]==null?5:e.r[id])+"/10，影响 "+e.w[id]+"/5")});o.push("");
+ids.forEach(function(id){if(e.w[id]!=null)o.push("- "+nmAt(e,id,nz)+"：感受 "+(e.r[id]==null?5:e.r[id])+"/10，重要性 "+e.w[id]+"/5")});o.push("");
 if(e.a&&e.a.length){o.push("**今天什么帮到了我**","");e.a.forEach(function(a,k){o.push("**"+(k+1)+". "+a.t+"**","");if(a.h){a.h.split("\n").forEach(function(l){o.push("> "+l+"  ")});o.push("")}})}});
 return o.join("\n")}
 function dl(t,n,m,b){try{var o=new Blob([(b?"\ufeff":"")+t],{type:m}),a=document.createElement("a");a.href=URL.createObjectURL(o);a.download=n;document.body.appendChild(a);a.click();a.remove()}catch(e){}}
